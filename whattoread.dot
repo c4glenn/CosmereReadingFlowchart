@@ -1,0 +1,154 @@
+digraph G {
+    compound=true
+
+    bgcolor="#f8fafc"
+    fontname="Arial"
+    ranksep=1.0
+    
+    // Default node style
+    node [
+        style="filled,rounded"
+        fillcolor="#ffffff"
+        color="#475569"
+        fontname="Arial"
+        fontsize=50
+        penwidth=4
+        margin=0.3
+    ]
+    
+    // Default edge style
+    edge [
+        color="#94a3b8"
+        penwidth=10
+        arrowsize=0.8
+        fontsize=40
+        margin=1.0
+    ]
+    subgraph cluster_key {
+        label="Key"
+        penwidth=5
+        fontsize=72
+        fontname="Arial Bold"
+        labeljust="l"
+
+        Decision[fillcolor="#dada86"]
+        Novel
+        ss[label="Short Story" shape="parallelogram"]
+        Novela[shape="record"]
+    }
+
+
+    start[label="Start Here", shape="star" fillcolor=yellow]
+
+    start -> dp1
+
+    dp1[label="Length?", style="filled" fillcolor="#dada86"]
+    {rank=same; dp3 dp2}
+
+    dp3[label="Series or Standalone?", style="filled" fillcolor="#dada86"]
+    dp2[label="Novellas", style="filled" fillcolor="#dada86"]
+        wb[label="Warbreaker"]
+
+    dp1 -> dp2 [label="Novellas"]
+    dp2 -> tes [label="What makes a \nperson who they are?"]
+    dp2 -> sfs [label="Single mom \nfighting ghosts"]
+    dp2 -> six [label="Exploring \nthe Unknown"]
+    // dp2 -> sh [label="IFF you have read BLM", style="dashed"]
+    // dp2 -> ed [label="IFF you have read WOR", style="dashed"]
+    // dp2 -> ds [label="IFF you have read OB", style="dashed"]
+
+    dp1 -> em [label="Short Story" lhead=cluster_era1 ]
+    em -> tfe
+    dp1 -> dp3[label="Novel" ]
+
+    dp4[label="How big do you want your books", style="filled" fillcolor="#dada86"]
+    dp3 -> dp4[label="Series"]
+    dp4 -> twok[label="I like big books \nand I cannot lie ;)" lhead=cluster_sa]
+    dp4 -> tfe[label="Reasonable Sized"]
+    
+    dp3 -> wb[label="Standalone"]
+    subgraph cluster_era1 {
+        label="Mistborn Era 1"
+        style="filled,rounded"
+        fillcolor="#e0e7ff"
+        color="#667eea"
+        penwidth=5
+        fontsize=72
+        fontname="Arial Bold"
+        labeljust="l"
+
+    tfe[label="Mistborn: The Final Empire"]
+    em[label="The Eleventh Metal" shape="parallelogram"]
+    woa[label="The Well of Ascencion"]
+    hoa[label="The Hero of Ages"]
+    }
+    tfe -> woa -> hoa;
+    tfe -> em [style="dashed"]
+    subgraph cluster_era2{
+        label="Mistborn Era 2"
+        style="filled,rounded"
+        fillcolor="#fce7f3"
+        color="#f5576c"
+        penwidth=5
+        fontsize=72
+        fontname="Arial Bold"
+        labeljust="l"
+    aol[label="The Alloy of Law"]
+    sos[label="Shadows of Self"]
+    bom[label="The Bands of Mourning"]
+    sh[label="Mistborn: Secret History" shape="record"]
+    tlm[label="The Lost Metal"]
+    }
+    aol -> sos -> bom -> sh -> tlm;
+    hoa -> aol [lhead=cluster_era2]
+
+    ws[label="White Sand" style="dotted"]
+
+    elantris[label="Elantris"]
+    hoe[label="The Hope of Elantris" shape="parallelogram"]
+    elantris -> hoe
+    tes[label="The Emperor's Soul" shape="record" group="novella"]
+
+    tes -> tlm
+    subgraph cluster_sa{
+        label="Stormlight Archive"
+        style="filled,rounded"
+        fillcolor="#dbeafe"
+        color="#4facfe"
+        penwidth=5
+        fontsize=72
+        fontname="Arial Bold"
+        labeljust="l"
+    twok[label="The Way of Kings"]
+    wor[label="Words of Radiance"]
+    ed[label="Edgedancer" shape="record"]
+    ob[label="Oathbringer"]
+    ds[label="Dawnshard" shape="record"]
+    row[label="Rythm of War"]
+    wat[label="Wind and Truth"]
+    twok -> wor -> ed -> ob -> ds -> row -> wat
+    }
+        ws -> row
+
+    wb -> wor
+    sh -> wat
+
+    {rank=same; tes sfs six}
+    sfs[label="Shadows for Silence in the Forests of Hell" shape="record"]
+
+    six[label="Sixth of the Dusk", shape="record", group="novella"]
+    iote[label="Isles of the Emberdark"]
+    tsm[label="The Sunlit Man"]
+    yumi[label="Yumi and the \nNightmare Painter"]
+    toes[label="Tress of the Emerald Sea"]
+    
+    wat -> tsm
+    iote -> toes[dir=back]
+    ob -> yumi
+
+    toes -> elantris[dir=back]
+    sfs -> tsm
+    sfs -> iote
+
+
+}

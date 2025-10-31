@@ -1,0 +1,135 @@
+digraph G {
+    // Graph settings
+    compound=true
+    rankdir=TB
+    bgcolor="#f8fafc"
+    fontname="Arial"
+    
+    // Default node style
+    node [
+        style="filled,rounded"
+        fillcolor="#ffffff"
+        color="#475569"
+        fontname="Arial"
+        fontsize=28
+        penwidth=2
+        margin=0.3
+    ]
+    
+    // Default edge style
+    edge [
+        color="#94a3b8"
+        penwidth=8
+        arrowsize=0.8
+    ]
+    
+    // Mistborn Era 1
+    subgraph cluster_era1 {
+        label="Mistborn Era 1"
+        style="filled,rounded"
+        fillcolor="#e0e7ff"
+        color="#667eea"
+        penwidth=3
+        fontsize=14
+        fontname="Arial Bold"
+        labeljust="l"
+        
+        tfe[label="Mistborn:\nThe Final Empire" fillcolor="#ffffff"]
+        woa[label="The Well of\nAscension" fillcolor="#ffffff"]
+        hoa[label="The Hero\nof Ages" fillcolor="#ffffff"]
+        
+        tfe -> woa -> hoa
+    }
+    
+    // Mistborn Era 2
+    subgraph cluster_era2 {
+        label="Mistborn Era 2"
+        style="filled,rounded"
+        fillcolor="#fce7f3"
+        color="#f5576c"
+        penwidth=3
+        fontsize=14
+        fontname="Arial Bold"
+        labeljust="l"
+        
+        aol[label="The Alloy\nof Law" fillcolor="#ffffff"]
+        sos[label="Shadows\nof Self" fillcolor="#ffffff"]
+        bom[label="The Bands of\nMourning" fillcolor="#ffffff"]
+        sh[label="Mistborn:\nSecret History" shape="box" fillcolor="#ddd6fe" color="#8b5cf6"]
+        tlm[label="The Lost\nMetal" fillcolor="#ffffff"]
+        
+        aol -> sos -> bom -> sh -> tlm
+    }
+    
+    hoa -> aol [weight=2]
+
+    // Standalone Cosmere books
+    wb[label="Warbreaker" fillcolor="#ffffff"]
+    elantris[label="Elantris" fillcolor="#ffffff"]
+    hoe[label="The Hope of\nElantris" shape="parallelogram" fillcolor="#fef3c7" color="#f59e0b"]
+    tes[label="The Emperor's\nSoul" shape="box" fillcolor="#ddd6fe" color="#8b5cf6"]
+    ws[label="White Sand" fillcolor="#ffffff"]
+    sfs[label="Shadows for Silence\nin the Forests of Hell" shape="box" fillcolor="#ddd6fe" color="#8b5cf6"]
+    
+    elantris -> hoe
+    tes -> tlm
+
+    // Stormlight Archive
+    subgraph cluster_stormlight {
+        label="The Stormlight Archive"
+        style="filled,rounded"
+        fillcolor="#dbeafe"
+        color="#4facfe"
+        penwidth=3
+        fontsize=14
+        fontname="Arial Bold"
+        labeljust="l"
+        
+        twok[label="The Way\nof Kings" fillcolor="#ffffff"]
+        wor[label="Words of\nRadiance" fillcolor="#ffffff"]
+        ed[label="Edgedancer" shape="box" fillcolor="#ddd6fe" color="#8b5cf6"]
+        ob[label="Oathbringer" fillcolor="#ffffff"]
+        ds[label="Dawnshard" shape="box" fillcolor="#ddd6fe" color="#8b5cf6"]
+        row[label="Rhythm\nof War" fillcolor="#ffffff"]
+        wat[label="Wind and\nTruth" fillcolor="#ffffff"]
+        
+        twok -> wor -> ed -> ob -> ds -> row -> wat
+    }
+
+    // Secret Projects
+    iote[label="Isles of the\nEmberdark" fillcolor="#ffffff"]
+    tsm[label="The Sunlit\nMan" fillcolor="#ffffff"]
+    yumi[label="Yumi and the\nNightmare Painter" fillcolor="#ffffff"]
+    toes[label="Tress of the\nEmerald Sea" fillcolor="#ffffff"]
+
+    // Cross-series connections
+    wb -> wor [constraint=false color="#667eea"]
+    sh -> wat [constraint=false color="#f5576c"]
+    wat -> tsm [constraint=false color="#4facfe"]
+    toes -> iote [constraint=true color="#10b981", style="dashed"]
+    ob -> yumi [constraint=false color="#4facfe"]
+    elantris -> toes [constraint=true color="#10b981", style="dashed"]
+    sfs -> tsm [constraint=true color="#8b5cf6"]
+    sfs -> iote [constraint=true color="#8b5cf6"]
+    ws -> row [constraint=false color="#eab308"]
+    elantris -> tlm[constraint=false, style="dashed"]
+    elantris -> tes[constraint=false, style="dashed"]
+    toes -> tlm [constraint=false, style="dashed"]
+
+    // Legend
+    subgraph cluster_key {
+        label="Key"
+        style="filled,rounded"
+        fillcolor="#f1f5f9"
+        color="#64748b"
+        penwidth=2
+        fontsize=12
+        fontname="Arial Bold"
+        
+        Novel[label="Novel" fillcolor="#ffffff"]
+        ss[label="Short Story" shape="parallelogram" fillcolor="#fef3c7" color="#f59e0b"]
+        Novela[label="Novella" shape="box" fillcolor="#ddd6fe" color="#8b5cf6"]
+        
+        Novel -> ss -> Novela [style="invis"]
+    }
+}

@@ -1,0 +1,76 @@
+digraph G {
+    compound=true
+    subgraph cluster_era1 {
+        label="Mistborn Era 1";
+    tfe[label="Mistborn: The Final Empire"]
+    em[label="The Eleventh Metal" shape="parallelogram"]
+    woa[label="The Well of Ascencion"]
+    hoa[label="The Hero of Ages"]
+    tfe -> woa -> hoa;
+    tfe -> em
+    }
+    subgraph cluster_era2 {
+        label="Mistborn Era 2";
+    aol[label="The Alloy of Law"]
+    sos[label="Shadows of Self"]
+    bom[label="The Bands of Mourning"]
+    sh[label="Mistborn: Secret History" shape="record"]
+    tlm[label="The Lost Metal"]
+    aol -> sos -> bom -> sh -> tlm;
+    }
+    hoa -> aol
+
+    wb[label="Warbreaker"]
+
+    elantris[label="Elantris"]
+    hoe[label="The Hope of Elantris" shape="parallelogram"]
+    elantris -> hoe
+    tes[label="The Emperor's Soul" shape="record"]
+
+    tes -> tlm
+
+    subgraph cluster_stormlight {
+        label="The Stormlight Archive";
+    twok[label="The Way of Kings"]
+    wor[label="Words of Radiance"]
+    ed[label="Edgedancer" shape="record"]
+    ob[label="Oathbringer"]
+    ds[label="Dawnshard" shape="record"]
+    row[label="Rythm of War"]
+    wat[label="Wind and Truth"]
+    twok -> wor -> ed -> ob -> ds -> row -> wat
+    }
+
+    wb -> wor
+    sh -> wat
+
+    ws[label="White Sand"]
+
+    sfs[label="Shadows for Silence in the Forests of Hell" shape="record"]
+
+    iote[label="Isles of the Emberdark"]
+    tsm[label="The Sunlit Man"]
+    yumi[label="Yumi and the Nightmare Painter"]
+    toes[label="Tress of the Emerald Sea"]
+
+    wat -> tsm
+    toes -> iote
+    ob -> yumi
+
+    elantris -> toes
+    sfs -> tsm
+    sfs -> iote
+    ws -> row
+
+
+
+    subgraph cluster_key {
+        label="Key"
+        Novel
+        ss[label="Short Story" shape="parallelogram"]
+        Novela[shape="record"]
+        Novel -> ss -> Novela [style="invis"]
+    }
+
+
+}
